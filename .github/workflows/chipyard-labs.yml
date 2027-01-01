@@ -34,7 +34,7 @@ on:
 jobs:
   lab1:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '1' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -42,6 +42,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -119,7 +122,7 @@ jobs:
 
   lab2:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '2' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -127,6 +130,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -194,7 +200,7 @@ jobs:
 
   lab3:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '3' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -202,6 +208,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -271,7 +280,7 @@ jobs:
 
   lab5:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '5' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -279,6 +288,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
