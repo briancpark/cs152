@@ -106,7 +106,14 @@ jobs:
       run: |
         export PATH=$JAVA_HOME/bin:/opt/riscv/bin:$PATH
         cd labs/lab1/sims/verilator
-        make CONFIG=Sodor1StageConfig 2>&1 | tail -20
+        # The sbt servers sometimes fail a download. Retry only that, not build errors.
+        for attempt in 1 2 3 4; do
+          make CONFIG=Sodor1StageConfig 2>&1 | tee /tmp/make.log | tail -20
+          grep -qE 'Could not retrieve sbt|unresolved dependency|[Ee]rror downloading|download error' /tmp/make.log || break
+          echo "::warning::sbt download failed on attempt $attempt of 4"
+          grep -iE 'server error|timed? ?out|connection|HTTP' /tmp/make.log | head -5 || true
+          sleep $((attempt * 20))
+        done
         # Fix PCH issue if needed
         BUILD_DIR="generated-src/chipyard.TestHarness.Sodor1StageConfig/chipyard.TestHarness.Sodor1StageConfig"
         if [ ! -f "$BUILD_DIR/VTestHarness__pch.h.fast" ]; then
@@ -185,7 +192,14 @@ jobs:
       run: |
         export PATH=$JAVA_HOME/bin:/opt/riscv/bin:$PATH
         cd labs/lab2/sims/verilator
-        make CONFIG=CS152RocketConfig 2>&1 | tail -20
+        # The sbt servers sometimes fail a download. Retry only that, not build errors.
+        for attempt in 1 2 3 4; do
+          make CONFIG=CS152RocketConfig 2>&1 | tee /tmp/make.log | tail -20
+          grep -qE 'Could not retrieve sbt|unresolved dependency|[Ee]rror downloading|download error' /tmp/make.log || break
+          echo "::warning::sbt download failed on attempt $attempt of 4"
+          grep -iE 'server error|timed? ?out|connection|HTTP' /tmp/make.log | head -5 || true
+          sleep $((attempt * 20))
+        done
         BUILD_DIR="generated-src/chipyard.TestHarness.CS152RocketConfig/chipyard.TestHarness.CS152RocketConfig"
         if [ ! -f "$BUILD_DIR/VTestHarness__pch.h.fast" ]; then
           echo '#include "VTestHarness__pch.h"' > "$BUILD_DIR/VTestHarness__pch.h.fast"
@@ -265,7 +279,14 @@ jobs:
       run: |
         export PATH=$JAVA_HOME/bin:/opt/riscv/bin:$PATH
         cd labs/lab3/sims/verilator
-        make CONFIG=CS152BaselineBoomConfig 2>&1 | tail -20
+        # The sbt servers sometimes fail a download. Retry only that, not build errors.
+        for attempt in 1 2 3 4; do
+          make CONFIG=CS152BaselineBoomConfig 2>&1 | tee /tmp/make.log | tail -20
+          grep -qE 'Could not retrieve sbt|unresolved dependency|[Ee]rror downloading|download error' /tmp/make.log || break
+          echo "::warning::sbt download failed on attempt $attempt of 4"
+          grep -iE 'server error|timed? ?out|connection|HTTP' /tmp/make.log | head -5 || true
+          sleep $((attempt * 20))
+        done
         BUILD_DIR="generated-src/chipyard.TestHarness.CS152BaselineBoomConfig/chipyard.TestHarness.CS152BaselineBoomConfig"
         if [ ! -f "$BUILD_DIR/VTestHarness__pch.h.fast" ]; then
           echo '#include "VTestHarness__pch.h"' > "$BUILD_DIR/VTestHarness__pch.h.fast"
@@ -346,7 +367,14 @@ jobs:
       run: |
         export PATH=$JAVA_HOME/bin:/opt/riscv/bin:$PATH
         cd labs/lab5/sims/verilator
-        make CONFIG=Lab5MSIDualRocketConfig 2>&1 | tail -20
+        # The sbt servers sometimes fail a download. Retry only that, not build errors.
+        for attempt in 1 2 3 4; do
+          make CONFIG=Lab5MSIDualRocketConfig 2>&1 | tee /tmp/make.log | tail -20
+          grep -qE 'Could not retrieve sbt|unresolved dependency|[Ee]rror downloading|download error' /tmp/make.log || break
+          echo "::warning::sbt download failed on attempt $attempt of 4"
+          grep -iE 'server error|timed? ?out|connection|HTTP' /tmp/make.log | head -5 || true
+          sleep $((attempt * 20))
+        done
         BUILD_DIR="generated-src/chipyard.TestHarness.Lab5MSIDualRocketConfig/chipyard.TestHarness.Lab5MSIDualRocketConfig"
         if [ ! -f "$BUILD_DIR/VTestHarness__pch.h.fast" ]; then
           echo '#include "VTestHarness__pch.h"' > "$BUILD_DIR/VTestHarness__pch.h.fast"
