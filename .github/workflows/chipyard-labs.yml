@@ -322,7 +322,8 @@ jobs:
         for skip in toolchains/*/riscv-* toolchains/libgloss toolchains/qemu generators/sha3 generators/gemmini sims/firesim vlsi/hammer-* software/firemarshal fpga/fpga-shells; do
           git config --local --unset-all "submodule.${skip}.update" 2>/dev/null || true
         done
-        git submodule update --init sims/firesim || true
+        # build.sbt needs sha3 and gemmini, which the recursive update above skipped
+        git submodule update --init generators/sha3 generators/gemmini sims/firesim
         git config --local submodule.sims/firesim.update none 2>/dev/null || true
         cd generators/rocket-chip && git config submodule.torture.update none && git submodule update --init || true
         cd ../../tools/barstools && git submodule update --init mdf 2>/dev/null || true
