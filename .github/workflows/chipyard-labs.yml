@@ -59,7 +59,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -147,7 +147,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -225,7 +225,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -305,7 +305,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
