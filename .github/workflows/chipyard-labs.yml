@@ -34,7 +34,7 @@ on:
 jobs:
   lab1:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '1' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -42,6 +42,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -56,7 +59,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -119,7 +122,7 @@ jobs:
 
   lab2:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '2' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -127,6 +130,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -141,7 +147,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -194,7 +200,7 @@ jobs:
 
   lab3:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '3' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -202,6 +208,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -216,7 +225,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -271,7 +280,7 @@ jobs:
 
   lab5:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.lab == '5' || inputs.lab == 'all' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
 
     steps:
@@ -279,6 +288,9 @@ jobs:
       uses: actions/checkout@v4
       with:
         submodules: false
+
+    - name: Fetch SSH submodule URLs over HTTPS
+      run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
     - name: Free disk space
       run: |
@@ -293,7 +305,7 @@ jobs:
     - name: Install RISC-V frontend server
       run: |
         cd /tmp
-        git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+        git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git
         cd riscv-isa-sim && mkdir build && cd build
         ../configure --prefix=/opt/riscv
         make -j$(nproc)
@@ -310,7 +322,8 @@ jobs:
         for skip in toolchains/*/riscv-* toolchains/libgloss toolchains/qemu generators/sha3 generators/gemmini sims/firesim vlsi/hammer-* software/firemarshal fpga/fpga-shells; do
           git config --local --unset-all "submodule.${skip}.update" 2>/dev/null || true
         done
-        git submodule update --init sims/firesim || true
+        # build.sbt needs sha3 and gemmini, which the recursive update above skipped
+        git submodule update --init generators/sha3 generators/gemmini sims/firesim
         git config --local submodule.sims/firesim.update none 2>/dev/null || true
         cd generators/rocket-chip && git config submodule.torture.update none && git submodule update --init || true
         cd ../../tools/barstools && git submodule update --init mdf 2>/dev/null || true
